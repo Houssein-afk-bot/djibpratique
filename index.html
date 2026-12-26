@@ -7,7 +7,7 @@
   <meta name="description" content="Trouvez rapidement un numéro, une pharmacie, un dépanneur, un garage ou un service utile à Djibouti, classé par quartier." />
   <meta name="referrer" content="no-referrer-when-downgrade" />
   <!-- En-tête de sécurité CSP (bloque l'injection de scripts externes non autorisés) -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://formspree.io;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://formspree.io;" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -784,13 +784,15 @@
           body: JSON.stringify(payload)
         })
         .then(() => {
+          // Avec mode: "no-cors", la réponse est opaque (type: "opaque"), pas de lecture de body ni de response.ok
           serviceForm.classList.add("hidden");
           formSuccess.classList.remove("hidden");
           serviceForm.reset();
         })
         .catch((err) => {
-          console.error("Erreur d'envoi:", err);
-          showFormError("Une erreur est survenue lors de l'envoi du formulaire. Veuillez réessayer.");
+          // Erreur réseau fetch uniquement (les erreurs de validation/anti-spam sont gérées en amont)
+          console.error("[DjibPratique] Erreur réseau lors de l'envoi vers Apps Script:", err);
+          showFormError("Erreur de connexion au serveur. Veuillez vérifier votre connexion Internet et réessayer.");
         })
         .finally(() => {
           submitBtn.disabled = false;
