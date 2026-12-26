@@ -278,7 +278,7 @@
         </div>
         <h3 class="font-bold text-slate-900 text-base mb-1">Demande enregistrée !</h3>
         <p class="text-xs text-slate-500 mb-5 leading-relaxed">
-          Ce formulaire est prêt à être relié à votre Google Form ou Google Sheets. Chaque fiche est vérifiée avant publication.
+          Votre demande de service a bien été transmise pour modération. Chaque fiche est vérifiée avant d'être publiée sur l'annuaire.
         </p>
         <button id="doneModalBtn" type="button" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition">Fermer</button>
       </div>
@@ -293,6 +293,11 @@
   <script>
     (() => {
       "use strict";
+
+      // --- CONFIGURATION ENDPOINT (Google Apps Script / Formspree) ---
+      // Collez ci-dessous l'URL de votre déploiement Google Apps Script (ex: "https://script.google.com/macros/s/.../exec")
+      // ou votre URL Formspree (ex: "https://formspree.io/f/your_form_id").
+      const ENDPOINT_URL = "https://script.google.com/macros/s/VOTRE_ID_GOOGLE_APPS_SCRIPT/exec";
 
       // --- OUTILS DE SÉCURITÉ ---
       // Échappe tout caractère HTML pour bloquer les attaques XSS
@@ -751,10 +756,47 @@
 
         lastSubmitTime = now;
 
-        // Succès (ici, vous pourrez brancher un fetch POST vers Google Apps Script ou Formspree)
-        serviceForm.classList.add("hidden");
-        formSuccess.classList.remove("hidden");
-        serviceForm.reset();
+        // Désactivation temporaire du bouton pendant l'envoi
+        const submitBtn = serviceForm.querySelector('button[type="submit"]');
+        const originalBtnText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Envoi en cours...";
+
+        // Collecte des données validées et nettoyées
+        const formData = {
+          name: escapeHTML(name),
+          category: escapeHTML(document.getElementById("fCat").value),
+          quartier: escapeHTML(document.getElementById("fQuartier").value),
+          phone: escapeHTML(phone),
+          whatsapp: escapeHTML(sanitizePhone(document.getElementById("fWa").value, false)),
+          hours: escapeHTML(hours),
+          description: escapeHTML(desc),
+          submittedAt: new Date().toISOString()
+        };
+
+        // Envoi en POST via fetch vers ENDPOINT_URL
+        fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors", // Requis pour Google Apps Script simple webapp POST
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        })
+        .then(() => {
+          // Avec mode: "no-cors", la réponse est opaque mais si le fetch réussit sans exception réseau, l'envoi est considéré réussi
+          serviceForm.classList.add("hidden");
+          formSuccess.classList.remove("hidden");
+          serviceForm.reset();
+        })
+        .catch((err) => {
+          console.error("Erreur d'envoi:", err);
+          showFormError("Une erreur est survenue lors de l'envoi du formulaire. Veuillez réessayer.");
+        })
+        .finally(() => {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        });
       });
 
       // --- INITIALISATION ---
