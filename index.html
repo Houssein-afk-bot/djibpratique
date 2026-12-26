@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DjibPratique — L'annuaire local rapide de Djibouti</title>
+  <meta name="description" content="Trouvez rapidement un numéro, une pharmacie, un dépanneur, un garage ou un service utile à Djibouti, classé par quartier." />
+  <meta name="referrer" content="no-referrer-when-downgrade" />
+  <!-- En-tête de sécurité CSP (bloque l'injection de scripts externes non autorisés) -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://formspree.io;" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#2563eb',
+              600: '#1d4ed8',
+              700: '#1e40af',
+              900: '#0f172a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .hero-gradient {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-up {
+      animation: fadeUp 0.28s ease-out both;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- EN-TÊTE -->
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-10 h-10 rounded-xl hero-gradient text-white flex items-center justify-center font-extrabold text-base shadow-sm group-hover:scale-105 transition">
+          DP
+        </div>
+        <div>
+          <h1 class="font-extrabold text-slate-900 text-lg tracking-tight leading-none">DjibPratique</h1>
+          <p class="text-[11px] text-slate-500 mt-0.5 hidden sm:block">L'annuaire local vérifié de Djibouti</p>
+        </div>
+      </a>
+
+      <button
+        id="openModalBtn"
+        type="button"
+        class="inline-flex items-center gap-1.5 bg-brand-600 hover:bg-brand-700 active:scale-95 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition shadow-sm shadow-brand-600/20"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+        </svg>
+        <span>Ajouter mon service</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero-gradient text-white">
+    <div class="max-w-5xl mx-auto px-4 pt-8 pb-16 sm:pt-10 sm:pb-20 text-center sm:text-left">
+      <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm border border-white/20 text-[11px] font-medium px-3 py-1 rounded-full mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        Gratuit, rapide et sans inscription
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight max-w-2xl">
+        Trouvez le bon service à Djibouti en quelques secondes.
+      </h2>
+      <p class="text-blue-100/90 text-sm sm:text-base mt-2.5 max-w-xl">
+        Pharmacies de garde, plombiers, garages, livraisons et numéros utiles classés par quartier avec contact direct.
+      </p>
+    </div>
+  </section>
+
+  <!-- CONTENU PRINCIPAL -->
+  <main class="max-w-5xl w-full mx-auto px-4 -mt-10 flex-1 pb-10">
+
+    <!-- BARRE DE RECHERCHE & FILTRES -->
+    <section class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 shadow-lg shadow-slate-900/5 mb-6">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <!-- Recherche -->
+        <div class="sm:col-span-2 relative">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.35-4.35M17 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            maxlength="80"
+            autocomplete="off"
+            placeholder="Chercher un plombier, pharmacie, clim, Balbala..."
+            class="w-full pl-11 pr-9 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:bg-white transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1"
+            aria-label="Effacer la recherche"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Filtre Quartier -->
+        <div class="relative">
+          <select
+            id="quartierSelect"
+            aria-label="Filtrer par quartier"
+            class="w-full appearance-none bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 pr-9 text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 focus:bg-white transition"
+          >
+            <option value="Tous">📍 Tous les quartiers</option>
+            <option value="Balbala">Balbala</option>
+            <option value="Ambouli">Ambouli</option>
+            <option value="Hayableh">Hayableh</option>
+            <option value="Centre-ville">Centre-ville</option>
+            <option value="Héron">Héron</option>
+            <option value="PK12">PK12</option>
+            <option value="Arhiba">Arhiba</option>
+          </select>
+          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Catégories -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-4 mt-4 border-t border-slate-100">
+        <!-- Généré en JS -->
+      </div>
+    </section>
+
+    <!-- COMPTEUR & LÉGENDE -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 px-1">
+      <p id="resultsCount" class="text-xs sm:text-sm font-semibold text-slate-600">Chargement...</p>
+      <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/80 px-2.5 py-1 rounded-full">
+        <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+        </svg>
+        Fiches vérifiées affichées en premier
+      </span>
+    </div>
+
+    <!-- GRILLE DES FICHES -->
+    <section id="listingsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- Généré en JS -->
+    </section>
+
+    <!-- ÉTAT VIDE -->
+    <div id="emptyState" class="hidden text-center py-14 px-4 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <div class="text-3xl mb-2">🔍</div>
+      <p class="text-base font-bold text-slate-800 mb-1">Aucun service trouvé</p>
+      <p class="text-sm text-slate-500 mb-5">Essayez un autre mot-clé ou affichez tous les quartiers.</p>
+      <button id="resetFiltersBtn" type="button" class="text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 px-5 py-2.5 rounded-xl transition">
+        Réinitialiser les filtres
+      </button>
+    </div>
+
+  </main>
+
+  <!-- PIED DE PAGE -->
+  <footer class="border-t border-slate-200 bg-white mt-auto">
+    <div class="max-w-5xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>© 2026 <span class="font-bold text-slate-700">DjibPratique</span> — Annuaire local indépendant de Djibouti.</p>
+      <p>Fiches d'exemple affichées pour démonstration. Vérifiez toujours les horaires avant de vous déplacer.</p>
+    </div>
+  </footer>
+
+  <!-- MODALE "AJOUTER MON SERVICE" -->
+  <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 max-h-[92vh] overflow-y-auto animate-fade-up">
+      <div class="flex items-start justify-between mb-4">
+        <div>
+          <h2 id="modalTitle" class="text-lg font-extrabold text-slate-900">Ajouter mon service</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Inscription gratuite pour les pros et artisans de Djibouti.</p>
+        </div>
+        <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Fermer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="serviceForm" class="space-y-3.5" novalidate>
+        <!-- Champ Honeypot invisible anti-robots (ne jamais remplir) -->
+        <div class="hidden" aria-hidden="true">
+          <label for="website_hp">Ne pas remplir</label>
+          <input type="text" id="website_hp" name="website_hp" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div>
+          <label for="fName" class="block text-xs font-semibold text-slate-700 mb-1">Nom du service ou de l'artisan *</label>
+          <input id="fName" type="text" required maxlength="80" placeholder="Ex: Électricien Ali Express" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="fCat" class="block text-xs font-semibold text-slate-700 mb-1">Catégorie *</label>
+            <select id="fCat" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Santé & Pharmacies">Santé & Pharmacies</option>
+              <option value="Dépannage Maison">Dépannage Maison</option>
+              <option value="Garages & Auto">Garages & Auto</option>
+              <option value="Écoles & Formations">Écoles & Formations</option>
+              <option value="Restaurants & Livraisons">Restaurants & Livraisons</option>
+              <option value="Services Administratifs">Services Administratifs</option>
+            </select>
+          </div>
+          <div>
+            <label for="fQuartier" class="block text-xs font-semibold text-slate-700 mb-1">Quartier *</label>
+            <select id="fQuartier" required class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-brand-500">
+              <option value="Balbala">Balbala</option>
+              <option value="Ambouli">Ambouli</option>
+              <option value="Hayableh">Hayableh</option>
+              <option value="Centre-ville">Centre-ville</option>
+              <option value="Héron">Héron</option>
+              <option value="PK12">PK12</option>
+              <option value="Arhiba">Arhiba</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="fPhone" class="block text-xs font-semibold text-slate-700 mb-1">Téléphone *</label>
+            <input id="fPhone" type="tel" required maxlength="20" placeholder="+253 77 00 00 00" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+          <div>
+            <label for="fWa" class="block text-xs font-semibold text-slate-700 mb-1">WhatsApp (optionnel)</label>
+            <input id="fWa" type="tel" maxlength="20" placeholder="25377000000" class="w-full px-3 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="fHours" class="block text-xs font-semibold text-slate-700 mb-1">Horaires d'ouverture *</label>
+          <input id="fHours" type="text" required maxlength="80" placeholder="Ex: Sam - Jeu : 08h00 - 20h00" class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500" />
+        </div>
+
+        <div>
+          <label for="fDesc" class="block text-xs font-semibold text-slate-700 mb-1">Courte description *</label>
+          <textarea id="fDesc" required maxlength="240" rows="2" placeholder="Décrivez brièvement vos services..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
+        </div>
+
+        <p id="formError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
+
+        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm py-3 rounded-xl transition shadow-sm">
+          Envoyer la demande
+        </button>
+      </form>
+
+      <div id="formSuccess" class="hidden text-center py-6">
+        <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-3">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+          </svg>
+        </div>
+        <h3 class="font-bold text-slate-900 text-base mb-1">Demande enregistrée !</h3>
+        <p class="text-xs text-slate-500 mb-5 leading-relaxed">
+          Ce formulaire est prêt à être relié à votre Google Form ou Google Sheets. Chaque fiche est vérifiée avant publication.
+        </p>
+        <button id="doneModalBtn" type="button" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold px-6 py-2.5 rounded-xl transition">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300">
+    Lien copié !
+  </div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // --- OUTILS DE SÉCURITÉ ---
+      // Échappe tout caractère HTML pour bloquer les attaques XSS
+      function escapeHTML(str) {
+        return String(str ?? "").replace(/[&<>"'`]/g, (char) => ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+          "`": "&#96;"
+        }[char]));
+      }
+
+      // Nettoie un numéro pour tel: ou wa.me/
+      function sanitizePhone(str, allowPlus = true) {
+        const cleaned = String(str ?? "").replace(allowPlus ? /[^\d+]/g : /\D/g, "");
+        return cleaned;
+      }
+
+      // --- DONNÉES ---
+      const CATEGORY_META = {
+        "Tous": "✨",
+        "Santé & Pharmacies": "🏥",
+        "Dépannage Maison": "🔧",
+        "Garages & Auto": "🚗",
+        "Écoles & Formations": "🎓",
+        "Restaurants & Livraisons": "🍔",
+        "Services Administratifs": "📄"
+      };
+      const CATEGORIES = Object.keys(CATEGORY_META);
+
+      const SERVICES = [
+        {
+          id: 1,
+          name: "Pharmacie Al-Amal (Garde 24h)",
+          category: "Santé & Pharmacies",
+          quartier: "Balbala",
+          hours: "Ouvert 24h/24 — 7j/7",
+          description: "Médicaments, conseils pharmaceutiques et urgences de nuit près du carrefour principal de Balbala.",
+          phone: "+25321345601",
+          displayPhone: "21 34 56 01",
+          whatsapp: "25377112233",
+          verified: true,
+          keywords: "sante medicament nuit urgence balbala"
+        },
+        {
+          id: 2,
+          name: "Froid & Clim Express Djib",
+          category: "Dépannage Maison",
+          quartier: "Ambouli",
+          hours: "Sam - Jeu : 08h00 - 20h00",
+          description: "Entretien, recharge de gaz et réparation rapide de climatiseurs split et réfrigérateurs à domicile.",
+          phone: "+25377223344",
+          displayPhone: "77 22 33 44",
+          whatsapp: "25377223344",
+          verified: true,
+          keywords: "climatisation clim frigo depannage technicien ambouli"
+        },
+        {
+          id: 3,
+          name: "Plomberie & Électricité Hayableh",
+          category: "Dépannage Maison",
+          quartier: "Hayableh",
+          hours: "Tous les jours : 07h30 - 21h00",
+          description: "Dépannage fuites d'eau, débouchage, installation chauffe-eau et pannes électriques urgentes.",
+          phone: "+25377334455",
+          displayPhone: "77 33 44 55",
+          whatsapp: "25377334455",
+          verified: false,
+          keywords: "plombier electricien fuite eau courant hayableh"
+        },
+        {
+          id: 4,
+          name: "Garage Auto Méca-Pro",
+          category: "Garages & Auto",
+          quartier: "PK12",
+          hours: "Sam - Jeu : 07h30 - 18h30",
+          description: "Mécanique générale, vidange rapide, diagnostic électronique et pneumatiques toutes marques.",
+          phone: "+25377445566",
+          displayPhone: "77 44 55 66",
+          whatsapp: "25377445566",
+          verified: true,
+          keywords: "voiture mecanicien vidange pneu panne pk12"
+        },
+        {
+          id: 5,
+          name: "Centre de Formation Numérique & Langues",
+          category: "Écoles & Formations",
+          quartier: "Centre-ville",
+          hours: "Sam - Jeu : 08h30 - 19h30",
+          description: "Cours intensifs d'informatique bureautique, anglais, français et préparation aux examens.",
+          phone: "+25321358890",
+          displayPhone: "21 35 88 90",
+          whatsapp: "25377556677",
+          verified: true,
+          keywords: "ecole cours anglais francais informatique centre"
+        },
+        {
+          id: 6,
+          name: "Grillades & Livraison Le Héron",
+          category: "Restaurants & Livraisons",
+          quartier: "Héron",
+          hours: "Tous les jours : 11h30 - 23h30",
+          description: "Poissons grillés, chawarma, burgers et livraison rapide à domicile ou au bureau.",
+          phone: "+25377667788",
+          displayPhone: "77 66 77 88",
+          whatsapp: "25377667788",
+          verified: false,
+          keywords: "manger restaurant livraison repas burger poisson heron"
+        },
+        {
+          id: 7,
+          name: "Cabinet Médical & Analyses Arhiba",
+          category: "Santé & Pharmacies",
+          quartier: "Arhiba",
+          hours: "Sam - Jeu : 08h00 - 17h00",
+          description: "Consultations générales, pédiatrie et prélèvements sanguins avec résultats rapides.",
+          phone: "+25321349910",
+          displayPhone: "21 34 99 10",
+          whatsapp: "25377778899",
+          verified: false,
+          keywords: "medecin docteur clinique analyse sang arhiba"
+        },
+        {
+          id: 8,
+          name: "Dépannage Batterie & Remorquage",
+          category: "Garages & Auto",
+          quartier: "Ambouli",
+          hours: "Ouvert 24h/24",
+          description: "Remplacement de batterie sur place et remorquage rapide sur tout Djibouti-Ville et Balbala.",
+          phone: "+25377889900",
+          displayPhone: "77 88 99 00",
+          whatsapp: "25377889900",
+          verified: true,
+          keywords: "remorquage batterie panne route urgence auto"
+        },
+        {
+          id: 9,
+          name: "Bureau d'Aide & Traduction Administrative",
+          category: "Services Administratifs",
+          quartier: "Centre-ville",
+          hours: "Dim - Jeu : 08h00 - 16h00",
+          description: "Saisie de documents, CV, traductions arabe-français-anglais et photocopies couleurs.",
+          phone: "+25377990011",
+          displayPhone: "77 99 00 11",
+          whatsapp: "25377990011",
+          verified: false,
+          keywords: "papier traduction cv photocopie dossier administratif"
+        },
+        {
+          id: 10,
+          name: "Snack & Jus Frais Balbala",
+          category: "Restaurants & Livraisons",
+          quartier: "Balbala",
+          hours: "Tous les jours : 09h00 - 23h00",
+          description: "Jus naturels pressés, sandwichs chauds et commandes WhatsApp prêtes en 15 minutes.",
+          phone: "+25377012345",
+          displayPhone: "77 01 23 45",
+          whatsapp: "25377012345",
+          verified: false,
+          keywords: "jus snack sandwich manger livraison balbala"
+        }
+      ];
+
+      // --- ÉTAT ---
+      let selectedCategory = "Tous";
+      let selectedQuartier = "Tous";
+      let searchQuery = "";
+      let lastSubmitTime = 0;
+
+      // --- DOM ---
+      const categoryFiltersEl = document.getElementById("categoryFilters");
+      const listingsGridEl = document.getElementById("listingsGrid");
+      const resultsCountEl = document.getElementById("resultsCount");
+      const emptyStateEl = document.getElementById("emptyState");
+      const searchInputEl = document.getElementById("searchInput");
+      const clearSearchBtn = document.getElementById("clearSearchBtn");
+      const quartierSelectEl = document.getElementById("quartierSelect");
+      const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+      const toastEl = document.getElementById("toast");
+
+      const addModal = document.getElementById("addModal");
+      const openModalBtn = document.getElementById("openModalBtn");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const doneModalBtn = document.getElementById("doneModalBtn");
+      const serviceForm = document.getElementById("serviceForm");
+      const formSuccess = document.getElementById("formSuccess");
+      const formError = document.getElementById("formError");
+
+      // --- AFFICHAGE CATÉGORIES ---
+      function renderCategories() {
+        categoryFiltersEl.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = cat === selectedCategory;
+          const icon = CATEGORY_META[cat] || "";
+          return `
+            <button
+              type="button"
+              data-category="${escapeHTML(cat)}"
+              class="shrink-0 inline-flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-full border transition ${
+                isActive
+                  ? "bg-slate-900 text-white border-slate-900 shadow-sm"
+                  : "bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100 hover:text-slate-900"
+              }"
+            >
+              <span>${icon}</span>
+              <span>${escapeHTML(cat)}</span>
+            </button>
+          `;
+        }).join("");
+      }
+
+      // Délégation d'événements pour les catégories (plus sûr que onclick inline)
+      categoryFiltersEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-category]");
+        if (!btn) return;
+        selectedCategory = btn.getAttribute("data-category");
+        renderCategories();
+        renderListings();
+      });
+
+      // --- TOAST ---
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove("opacity-0");
+        setTimeout(() => toastEl.classList.add("opacity-0"), 2200);
+      }
+
+      // --- PARTAGE ---
+      function shareService(id) {
+        const s = SERVICES.find((item) => item.id === id);
+        if (!s) return;
+        const shareText = `${s.name} (${s.quartier}) — ${s.displayPhone} | Trouvé sur DjibPratique : ${window.location.href}`;
+        if (navigator.share) {
+          navigator.share({ title: s.name, text: shareText, url: window.location.href }).catch(() => {});
+        } else if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(shareText)
+            .then(() => showToast("Fiche copiée pour partage !"))
+            .catch(() => showToast("Impossible de copier"));
+        } else {
+          showToast("Copiez l'adresse du site pour partager");
+        }
+      }
+
+      // --- AFFICHAGE DES FICHES ---
+      function renderListings() {
+        const q = searchQuery.trim().toLowerCase();
+
+        const filtered = SERVICES
+          .filter((s) => {
+            const matchCat = selectedCategory === "Tous" || s.category === selectedCategory;
+            const matchQuartier = selectedQuartier === "Tous" || s.quartier === selectedQuartier;
+            const matchSearch =
+              !q ||
+              s.name.toLowerCase().includes(q) ||
+              s.description.toLowerCase().includes(q) ||
+              s.category.toLowerCase().includes(q) ||
+              s.quartier.toLowerCase().includes(q) ||
+              s.keywords.toLowerCase().includes(q);
+            return matchCat && matchQuartier && matchSearch;
+          })
+          .sort((a, b) => {
+            if (a.verified !== b.verified) return b.verified ? 1 : -1;
+            return a.name.localeCompare(b.name, "fr");
+          });
+
+        resultsCountEl.textContent = `${filtered.length} service${filtered.length > 1 ? "s" : ""} disponible${filtered.length > 1 ? "s" : ""}`;
+
+        if (filtered.length === 0) {
+          listingsGridEl.innerHTML = "";
+          emptyStateEl.classList.remove("hidden");
+          return;
+        }
+
+        emptyStateEl.classList.add("hidden");
+
+        listingsGridEl.innerHTML = filtered.map((s) => {
+          const safePhone = sanitizePhone(s.phone, true);
+          const safeWa = sanitizePhone(s.whatsapp, false);
+          const waMsg = encodeURIComponent(`Bonjour ${s.name}, j'ai trouvé votre contact sur DjibPratique.`);
+          const waLink = `https://wa.me/${safeWa}?text=${waMsg}`;
+          const icon = CATEGORY_META[s.category] || "📌";
+
+          return `
+            <article class="animate-fade-up bg-white rounded-2xl border ${s.verified ? "border-emerald-200 ring-1 ring-emerald-100/70" : "border-slate-200/80"} p-4 sm:p-5 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between">
+              <div>
+                <div class="flex items-start justify-between gap-2.5 mb-2">
+                  <div class="flex items-start gap-2.5 min-w-0">
+                    <div class="w-10 h-10 shrink-0 rounded-xl ${s.verified ? "bg-emerald-50 border border-emerald-100" : "bg-slate-50 border border-slate-100"} flex items-center justify-center text-lg">
+                      ${icon}
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="font-bold text-slate-900 text-base leading-snug truncate">${escapeHTML(s.name)}</h3>
+                      <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                        <span class="text-[11px] font-semibold bg-brand-50 text-brand-700 px-2 py-0.5 rounded-md">${escapeHTML(s.category)}</span>
+                        <span class="text-[11px] font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md">📍 ${escapeHTML(s.quartier)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  ${s.verified ? `
+                    <span class="shrink-0 inline-flex items-center gap-1 text-[11px] font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
+                      <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
+                      </svg>
+                      Vérifié
+                    </span>
+                  ` : ""}
+                </div>
+
+                <p class="text-sm text-slate-600 mt-2.5 leading-relaxed">${escapeHTML(s.description)}</p>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500 mt-3">
+                  <span class="inline-flex items-center gap-1">🕒 ${escapeHTML(s.hours)}</span>
+                  <span class="font-semibold text-slate-700">${escapeHTML(s.displayPhone)}</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-slate-100">
+                <a
+                  href="tel:${safePhone}"
+                  class="flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold py-2.5 px-2 rounded-xl transition"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 4.5v2.25Z" />
+                  </svg>
+                  Appeler
+                </a>
+
+                <a
+                  href="${waLink}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold py-2.5 px-2 rounded-xl transition"
+                >
+                  <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.8 14.01c-.24.68-1.41 1.3-1.94 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.38-.15-.19-1.18-1.57-1.18-3s.75-2.13 1.01-2.42c.27-.29.58-.36.77-.36h.55c.18 0 .42-.07.65.49.24.58.82 2 .89 2.15.07.15.12.32.02.51-.09.19-.14.32-.29.49-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.75 1.24 1.61 2 .95.85 1.76 1.12 2.05 1.26.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.68.79 1.97.94.29.14.48.22.55.34.07.12.07.7-.17 1.38Z"/>
+                  </svg>
+                  WhatsApp
+                </a>
+
+                <button
+                  type="button"
+                  data-share-id="${Number(s.id)}"
+                  class="flex items-center justify-center gap-1.5 bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 text-xs font-semibold py-2.5 px-2 rounded-xl transition"
+                >
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+                  </svg>
+                  Partager
+                </button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      // Délégation d'événement pour le bouton Partager
+      listingsGridEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-share-id]");
+        if (!btn) return;
+        shareService(Number(btn.getAttribute("data-share-id")));
+      });
+
+      // --- FILTRES ---
+      searchInputEl.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        clearSearchBtn.classList.toggle("hidden", !searchQuery);
+        renderListings();
+      });
+
+      clearSearchBtn.addEventListener("click", () => {
+        searchInputEl.value = "";
+        searchQuery = "";
+        clearSearchBtn.classList.add("hidden");
+        renderListings();
+      });
+
+      quartierSelectEl.addEventListener("change", (e) => {
+        selectedQuartier = e.target.value;
+        renderListings();
+      });
+
+      resetFiltersBtn.addEventListener("click", () => {
+        selectedCategory = "Tous";
+        selectedQuartier = "Tous";
+        searchQuery = "";
+        searchInputEl.value = "";
+        quartierSelectEl.value = "Tous";
+        clearSearchBtn.classList.add("hidden");
+        renderCategories();
+        renderListings();
+      });
+
+      // --- MODALE & VALIDATION SÉCURISÉE ---
+      function openModal() {
+        formError.classList.add("hidden");
+        serviceForm.classList.remove("hidden");
+        formSuccess.classList.add("hidden");
+        addModal.classList.remove("hidden");
+        addModal.classList.add("flex");
+      }
+
+      function closeModal() {
+        addModal.classList.add("hidden");
+        addModal.classList.remove("flex");
+      }
+
+      openModalBtn.addEventListener("click", openModal);
+      closeModalBtn.addEventListener("click", closeModal);
+      doneModalBtn.addEventListener("click", closeModal);
+      addModal.addEventListener("click", (e) => {
+        if (e.target === addModal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !addModal.classList.contains("hidden")) closeModal();
+      });
+
+      function showFormError(msg) {
+        formError.textContent = msg;
+        formError.classList.remove("hidden");
+      }
+
+      serviceForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        formError.classList.add("hidden");
+
+        // 1. Anti-bot honeypot
+        if (document.getElementById("website_hp").value.trim() !== "") {
+          return;
+        }
+
+        // 2. Anti-spam (délai minimum de 10s entre deux soumissions)
+        const now = Date.now();
+        if (now - lastSubmitTime < 10000) {
+          showFormError("Merci de patienter quelques secondes avant d'envoyer une nouvelle demande.");
+          return;
+        }
+
+        // 3. Validation stricte des champs
+        const name = document.getElementById("fName").value.trim();
+        const phone = sanitizePhone(document.getElementById("fPhone").value, true);
+        const hours = document.getElementById("fHours").value.trim();
+        const desc = document.getElementById("fDesc").value.trim();
+
+        if (name.length < 3) {
+          showFormError("Le nom du service doit contenir au moins 3 caractères.");
+          return;
+        }
+        if (phone.replace(/\D/g, "").length < 8) {
+          showFormError("Veuillez saisir un numéro de téléphone valide (au moins 8 chiffres).");
+          return;
+        }
+        if (hours.length < 3 || desc.length < 10) {
+          showFormError("Veuillez préciser vos horaires et une courte description.");
+          return;
+        }
+
+        lastSubmitTime = now;
+
+        // Succès (ici, vous pourrez brancher un fetch POST vers Google Apps Script ou Formspree)
+        serviceForm.classList.add("hidden");
+        formSuccess.classList.remove("hidden");
+        serviceForm.reset();
+      });
+
+      // --- INITIALISATION ---
+      renderCategories();
+      renderListings();
+    })();
+  </script>
+</body>
+</html>
