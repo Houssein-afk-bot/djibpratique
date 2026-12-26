@@ -297,7 +297,7 @@
       // --- CONFIGURATION ENDPOINT (Google Apps Script / Formspree) ---
       // Collez ci-dessous l'URL de votre déploiement Google Apps Script (ex: "https://script.google.com/macros/s/.../exec")
       // ou votre URL Formspree (ex: "https://formspree.io/f/your_form_id").
-      const ENDPOINT_URL = "https://script.google.com/macros/s/VOTRE_ID_GOOGLE_APPS_SCRIPT/exec";
+      const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbyiIG_4W91w3IFUqZfqmAX6FiFS3xD1hNuujHOS9DX_QwmT8HGQUBPmiGbugWVz3cRg/exec";
 
       // --- OUTILS DE SÉCURITÉ ---
       // Échappe tout caractère HTML pour bloquer les attaques XSS
@@ -763,7 +763,7 @@
         submitBtn.textContent = "Envoi en cours...";
 
         // Collecte des données validées et nettoyées
-        const formData = {
+        const payload = {
           name: escapeHTML(name),
           category: escapeHTML(document.getElementById("fCat").value),
           quartier: escapeHTML(document.getElementById("fQuartier").value),
@@ -777,14 +777,13 @@
         // Envoi en POST via fetch vers ENDPOINT_URL
         fetch(ENDPOINT_URL, {
           method: "POST",
-          mode: "no-cors", // Requis pour Google Apps Script simple webapp POST
+          mode: "no-cors",
           headers: {
             "Content-Type": "application/json"
           },
-          body: JSON.stringify(formData)
+          body: JSON.stringify(payload)
         })
         .then(() => {
-          // Avec mode: "no-cors", la réponse est opaque mais si le fetch réussit sans exception réseau, l'envoi est considéré réussi
           serviceForm.classList.add("hidden");
           formSuccess.classList.remove("hidden");
           serviceForm.reset();
