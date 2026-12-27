@@ -800,9 +800,63 @@
         });
       });
 
+      // --- CHARGEMENT DES SERVICES VALIDÉS DEPUIS GOOGLE SHEETS ---
+      async function loadApprovedServices() {
+        try {
+          const res = await fetch(ENDPOINT_URL, { method: "GET" });
+          if (!res.ok) return;
+          const data = await res.json();
+          if (!data || !Array.isArray(data.items)) return;
+
+          let maxId = SERVICES.reduce((max, s) => Math.max(max, Number(s.id) || 0), 0);
+
+          data.items.forEach((item) => {
+            const itemName = String(item.name || "").trim();
+            const itemPhone = String(item.phone || "").trim();
+            if (!itemName || !itemPhone) return;
+
+            const cleanName = itemName.toLowerCase();
+            const cleanPhone = sanitizePhone(itemPhone, false);
+
+            // Vérifier s'il existe déjà un doublon dans SERVICES
+            const exists = SERVICES.some((s) => {
+              const sName = String(s.name || "").trim().toLowerCase();
+              const sPhone = sanitizePhone(s.phone, false);
+              return sName === cleanName && sPhone === cleanPhone;
+            });
+
+            if (!exists) {
+              maxId++;
+              const formattedPhone = String(item.phone || "").trim();
+              const formattedWa = String(item.whatsapp || "").trim() || formattedPhone;
+              const formattedDisplay = formattedPhone.replace(/^\+253/, "").replace(/(\d{2})(?=\d)/g, "$1 ").trim() || formattedPhone;
+
+              SERVICES.push({
+                id: maxId,
+                name: itemName,
+                category: String(item.category || "Services Administratifs").trim(),
+                quartier: String(item.quartier || "Centre-ville").trim(),
+                hours: String(item.hours || "Horaires non précisés").trim(),
+                description: String(item.description || "").trim(),
+                phone: formattedPhone,
+                displayPhone: formattedDisplay,
+                whatsapp: sanitizePhone(formattedWa, false),
+                verified: Boolean(item.verified),
+                keywords: `${itemName} ${item.category} ${item.quartier} ${item.description}`.toLowerCase()
+              });
+            }
+          });
+
+          renderListings();
+        } catch (err) {
+          // Erreur silencieuse : on garde la liste locale SERVICES
+        }
+      }
+
       // --- INITIALISATION ---
       renderCategories();
       renderListings();
+      loadApprovedServices();
     })();
   </script>
 </body>
