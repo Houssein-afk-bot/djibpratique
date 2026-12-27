@@ -262,6 +262,33 @@
           <label for="fDesc" class="block text-xs font-semibold text-slate-700 mb-1">Courte description *</label>
           <textarea id="fDesc" required maxlength="240" rows="2" placeholder="Décrivez brièvement vos services..." class="w-full px-3.5 py-2.5 text-sm border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500"></textarea>
         </div>
+        <!-- BLOC COMPARATIF GRATUIT VS BOOST -->
+        <div class="pt-1">
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Choisir votre formule</label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <!-- Option Gratuit -->
+            <label class="relative flex flex-col p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:border-slate-300 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-slate-900">Standard (Gratuit)</span>
+                <input type="radio" name="fPlan" value="free" checked class="text-brand-600 focus:ring-brand-500 h-4 w-4" />
+              </div>
+              <p class="text-[11px] text-slate-500 leading-snug">Visibilité standard, classement normal dans l'annuaire.</p>
+            </label>
+
+            <!-- Option Boost -->
+            <label class="relative flex flex-col p-3 rounded-xl border border-brand-200 bg-brand-50/50 cursor-pointer hover:border-brand-300 transition">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-brand-900 flex items-center gap-1">
+                  <span>🚀 Boost</span>
+                  <span class="text-[10px] bg-brand-600 text-white px-1.5 py-0.2 rounded-full">5 000 F</span>
+                </span>
+                <input type="radio" name="fPlan" value="boost_5000" class="text-brand-600 focus:ring-brand-500 h-4 w-4" />
+              </div>
+              <p class="text-[11px] text-brand-700 leading-snug">En tête de catégorie, badge Vérifié & stats clics mensuelles.</p>
+            </label>
+          </div>
+          <p class="text-[10px] text-slate-400 mt-1.5 italic">Paiement Waafi / D-Money avec capture de reçu après validation.</p>
+        </div>
 
         <p id="formError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
 
@@ -763,6 +790,7 @@
         submitBtn.textContent = "Envoi en cours...";
 
         // Collecte des données validées et nettoyées
+        const selectedPlan = serviceForm.querySelector('input[name="fPlan"]:checked');
         const payload = {
           name: escapeHTML(name),
           category: escapeHTML(document.getElementById("fCat").value),
@@ -771,6 +799,7 @@
           whatsapp: escapeHTML(sanitizePhone(document.getElementById("fWa").value, false)),
           hours: escapeHTML(hours),
           description: escapeHTML(desc),
+          planChoice: escapeHTML(selectedPlan ? selectedPlan.value : "free"),
           submittedAt: new Date().toISOString()
         };
 
