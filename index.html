@@ -870,7 +870,8 @@
                 phone: formattedPhone,
                 displayPhone: formattedDisplay,
                 whatsapp: sanitizePhone(formattedWa, false),
-                verified: Boolean(item.verified),
+                verified: Boolean(item.verified) || (item.boost_active === true || (String(item.offre || item.planChoice || "").trim().toLowerCase() === "boost_5000" && String(item.statut_paiement || item.paymentStatus || "").trim().toLowerCase() === "payé")),
+                boost: item.boost_active === true || (String(item.offre || item.planChoice || "").trim().toLowerCase() === "boost_5000" && String(item.statut_paiement || item.paymentStatus || "").trim().toLowerCase() === "payé"),
                 keywords: `${itemName} ${item.category} ${item.quartier} ${item.description}`.toLowerCase()
               });
             }
