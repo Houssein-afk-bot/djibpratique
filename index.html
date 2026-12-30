@@ -495,6 +495,40 @@
       let selectedQuartier = "Tous";
       let searchQuery = "";
       let lastSubmitTime = 0;
+      const clickThrottleCache = new Map();
+
+      // --- SUIVI NON-BLOQUANT DES CLICS APPEL ET WHATSAPP ---
+      function trackServiceClick(service, type) {
+        if (!service) return;
+        const serviceId = service.id ?? service.service_id;
+        const cacheKey = `${serviceId}_${type}`;
+        const now = Date.now();
+        if (clickThrottleCache.has(cacheKey) && now - clickThrottleCache.get(cacheKey) < 1500) {
+          return;
+        }
+        clickThrottleCache.set(cacheKey, now);
+
+        const payload = {
+          action: "track_click",
+          service_id: serviceId,
+          name: service.name || "",
+          type: type,
+          offre: service.boost ? "boost_5000" : (service.planChoice || "free"),
+          statut_paiement: service.verified || service.boost ? "payé" : "gratuit"
+        };
+
+        fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          keepalive: true,
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        }).catch(() => {
+          // Ignore silencieusement les erreurs réseau
+        });
+      }
 
       // --- DOM ---
       const categoryFiltersEl = document.getElementById("categoryFilters");
@@ -644,6 +678,8 @@
               <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-slate-100">
                 <a
                   href="tel:${safePhone}"
+                  data-track-type="call"
+                  data-service-id="${Number(s.id)}"
                   class="flex items-center justify-center gap-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-semibold py-2.5 px-2 rounded-xl transition"
                 >
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -656,6 +692,8 @@
                   href="${waLink}"
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-track-type="whatsapp"
+                  data-service-id="${Number(s.id)}"
                   class="flex items-center justify-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold py-2.5 px-2 rounded-xl transition"
                 >
                   <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24">
@@ -680,8 +718,19 @@
         }).join("");
       }
 
-      // Délégation d'événement pour le bouton Partager
+      // Délégation d'événement pour le bouton Partager et les liens de suivi (Appel & WhatsApp)
       listingsGridEl.addEventListener("click", (e) => {
+        const trackEl = e.target.closest("[data-track-type]");
+        if (trackEl) {
+          const type = trackEl.getAttribute("data-track-type");
+          const serviceId = Number(trackEl.getAttribute("data-service-id"));
+          const s = SERVICES.find((item) => Number(item.id) === serviceId);
+          if (s) {
+            trackServiceClick(s, type);
+          }
+          return;
+        }
+
         const btn = e.target.closest("button[data-share-id]");
         if (!btn) return;
         shareService(Number(btn.getAttribute("data-share-id")));
