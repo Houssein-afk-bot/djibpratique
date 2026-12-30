@@ -10,8 +10,8 @@ Ce document répertorie les modèles de messages WhatsApp courts et professionne
 > Bonjour 👋 Merci d'avoir choisi le **Pack Boost DjibPratique** pour votre service.
 > 
 > Pour activer immédiatement votre mise en avant en tête de catégorie et valider votre badge, veuillez effectuer le transfert de **5 000 FDJ** via :
-> - **Waafi** : `+253 77 XX XX XX`
-> - **D-Money** : `+253 77 XX XX XX`
+> - **Waafi** : `+253 77 05 32 71`
+> - **D-Money** : `+253 77 05 32 71`
 > 
 > Envoyez-nous ensuite la capture d'écran du reçu de paiement ici sur WhatsApp. Dès réception, votre fiche sera activée pour 30 jours ! 🚀
 
@@ -24,7 +24,7 @@ Ce document répertorie les modèles de messages WhatsApp courts et professionne
 > 
 > Ce qui est inclus :
 > ✅ **Mise en avant prioritaire** en tête de votre catégorie et quartier
-> ✅ **Badge Vérifié** officiel sur votre fiche
+> ✅ **Badge Boost officiel** sur votre fiche
 > ✅ **Suivi en temps réel** de vos clics d'appels et messages WhatsApp
 > 
 > Merci de faire confiance à DjibPratique pour booster votre visibilité à Djibouti ! 📈
@@ -43,7 +43,7 @@ Ce document répertorie les modèles de messages WhatsApp courts et professionne
 > - 📈 Total des contacts générés : **[total_clics]** clics
 > - 🕒 Dernier contact enregistré : **[dernier_clic]**
 > 
-> Renouvelez votre Boost ce mois-ci pour conserver votre position en tête de catégorie ! 🚀
+> Renouvelez votre Boost ce mois-ci pour conserver votre position en tête de catégorie ! Tarif de renouvellement : 5 000 FDJ/mois via Waafi ou D-Money au +253 77 05 32 71. 🚀
 
 ### B. Variante litige / réclamation avec historique Clics
 > Bonjour 👋 Suite à votre message concernant les retours sur votre fiche Boost, voici l'historique technique enregistré sur notre plateforme (filtré avec notre système anti-doublon de 30s pour éviter le trafic fictif) :
@@ -53,4 +53,5 @@ Ce document répertorie les modèles de messages WhatsApp courts et professionne
 > - Total WhatsApp : **[clics_whatsapp]**
 > - Total général : **[total_clics]** clics vérifiés
 > 
-> Chaque clic représente un client réel ayant cliqué sur vos boutons de contact directs. Nous restons à votre disposition pour optimiser votre description si besoin !
+> Chaque clic correspond à une action unique sur vos boutons de contact directs (filtrée anti-doublon 30 s). Pour tout détail horodaté, nous pouvons vous partager l'extrait du journal Clics. Nous restons à votre disposition pour optimiser votre description si besoin !
+
