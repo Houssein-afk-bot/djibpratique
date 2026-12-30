@@ -919,8 +919,11 @@
                 phone: formattedPhone,
                 displayPhone: formattedDisplay,
                 whatsapp: sanitizePhone(formattedWa, false),
-                verified: Boolean(item.verified) || (item.boost_active === true || (String(item.offre || item.planChoice || "").trim().toLowerCase() === "boost_5000" && String(item.statut_paiement || item.paymentStatus || "").trim().toLowerCase() === "payé")),
-                boost: item.boost_active === true || (String(item.offre || item.planChoice || "").trim().toLowerCase() === "boost_5000" && String(item.statut_paiement || item.paymentStatus || "").trim().toLowerCase() === "payé"),
+                verified: Boolean(item.verified),
+                boost: Boolean(item.boost_active) || (String(item.offre || "").trim().toLowerCase() === "boost_5000" && String(item.statut_paiement || "").trim().toLowerCase() === "payé"),
+                boost_active: Boolean(item.boost_active),
+                offre: String(item.offre || ""),
+                statut_paiement: String(item.statut_paiement || ""),
                 keywords: `${itemName} ${item.category} ${item.quartier} ${item.description}`.toLowerCase()
               });
             }
