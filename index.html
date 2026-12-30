@@ -265,34 +265,34 @@
         <!-- BLOC COMPARATIF GRATUIT VS BOOST -->
         <div class="pt-1">
           <label class="block text-xs font-semibold text-slate-700 mb-1.5">Choisir votre formule</label>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-stretch">
             <!-- Option Gratuit -->
-            <label class="relative flex flex-col p-3 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:border-slate-300 transition">
+            <label class="relative flex flex-col justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50 cursor-pointer hover:border-slate-300 transition">
               <div class="flex items-center justify-between mb-1">
                 <span class="text-xs font-bold text-slate-900">Standard (Gratuit)</span>
                 <input type="radio" name="fPlan" value="free" checked class="text-brand-600 focus:ring-brand-500 h-4 w-4" />
               </div>
-              <p class="text-[11px] text-slate-500 leading-snug">Visibilité standard, classement normal dans l'annuaire.</p>
+              <p class="text-[11px] text-slate-500 leading-snug">Visibilité standard dans l'annuaire.</p>
             </label>
 
             <!-- Option Boost -->
-            <label class="relative flex flex-col p-3 rounded-xl border border-brand-200 bg-brand-50/50 cursor-pointer hover:border-brand-300 transition">
+            <label class="relative flex flex-col justify-between p-3.5 rounded-xl border border-slate-200 bg-slate-50/50 cursor-pointer hover:border-slate-300 transition">
               <div class="flex items-center justify-between mb-1">
-                <span class="text-xs font-bold text-brand-900 flex items-center gap-1">
+                <span class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
                   <span>🚀 Boost</span>
-                  <span class="text-[10px] bg-brand-600 text-white px-1.5 py-0.2 rounded-full">5 000 F</span>
+                  <span class="text-[10px] font-medium bg-slate-100 text-slate-600 border border-slate-200 px-2 py-0.5 rounded-full">5 000 FDJ / mois</span>
                 </span>
                 <input type="radio" name="fPlan" value="boost_5000" class="text-brand-600 focus:ring-brand-500 h-4 w-4" />
               </div>
-              <p class="text-[11px] text-brand-700 leading-snug">En tête de catégorie, badge Vérifié & stats clics mensuelles.</p>
+              <p class="text-[11px] text-slate-500 leading-snug">Tête de catégorie, badge Boost & bilan clics mensuel.</p>
             </label>
           </div>
-          <p class="text-[10px] text-slate-400 mt-1.5 italic">Paiement Waafi / D-Money avec capture de reçu après validation.</p>
+          <p class="text-[12px] text-slate-500 mt-2.5 leading-relaxed">Boost activé après confirmation Waafi / D-Money (77 05 32 71) — capture du reçu à envoyer sur WhatsApp.</p>
         </div>
 
         <p id="formError" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2"></p>
 
-        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm py-3 rounded-xl transition shadow-sm">
+        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-semibold text-sm py-3 rounded-xl transition shadow-sm mt-1.5">
           Envoyer la demande
         </button>
       </form>
